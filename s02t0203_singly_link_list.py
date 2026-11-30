@@ -72,28 +72,38 @@ def append_at_location(self, data, index):
             self.size += 1
             return
         #Si llegamos a la posicion intermedia
-        # TODO: Pendiente de terminar 
-            raise IndexError("Position out of bounds")
+        new_node.next = current
+        prev.next = new_node
+        self.size += 1
+        return
+        raise IndexError("Position out of bounds")
         current_node = current_node.next
     new_node.next = current_node.next
     current_node.next = new_node
 
+def print_list(self):
+    current = self.head
+    while current:
+        print(current.data, end=" -> ")
+        current = current.next
+    print("None")
 # Creo función principal
 def main():
     #creando una instancia de una lists enlazada
     my_list = SinglyLinkedList()
+
     #agregar elementos de la lista
-    my_list.append(30)
-    my_list.append(59)
-    my_list.append(80)
-    my_list.append(100)
-    #recorrer la lista 
-    for value in my_list.head.iter:
-        print(f"{value},", end="")
-    print()
-
-
-
+    my_list.append("Strong bread flour")
+    my_list.append("Fresh baker´s yeast")
+    my_list.append("Sugar")
+    my_list.append("Eggs")
+    
+    #Imprimir la lista
+    my_list.print_list()
+\
+print("\n---Insertando dato intermedio---\n")
+my_list.append_at_location("Salt", 2)
+my_list.print_list()
 
 # Evalúo el valor de __name__
 if __name__ == "__main__":
