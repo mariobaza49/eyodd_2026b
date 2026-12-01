@@ -1,46 +1,127 @@
-# Creando la clase Nodo
-class Node:
-  # Constructor 
-  def __init__(self, data=None):
-    self.data = data
-    self.next = None
 
-  def inter(self):
-    current = self
-    while current: 
-      value = current.data
-      current = current.next
-      yield value
+# Creando la clase nodo
+from s02t0201_linked_list import Node
+
+# Creando la clase de una lista enlazada
+class SinglyLinkedList:
+
+    # Constructor
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.size = 0
+
+    # Metodo de busqueda de datos en una lista
+    def search(self, data):
+        if self.head is None:
+            return False
+
+        for value in self.head.inter():
+            if value == data:
+                return True
+        return False
+
+    # Agregar un nodo al final de la lista
+    def append(self, data):
+
+        # Creo el nodo
+        new_node = Node(data)
+
+        # Si hay un tail, apuntamos el tail al nuevo nodo
+        if self.tail:
+            self.tail.next = new_node
+            self.tail = new_node
+
+        # Si no hay un tail
+        else:
+            self.head = new_node
+            self.tail = new_node
+
+        # Se incrementa size en 1
+        self.size += 1
+
+    # Insertando en posicion intermedia
+    def append_at_location(self, data, index):
+
+        if index < 1 or index > self.size + 1:
+            raise IndexError(f"Indice {index} fuera de rango")
+
+        # Crear un nuevo nodo
+        new_node = Node(data)
+
+        # Insertar al inicio de la lista
+        if index == 1:
+            new_node.next = self.head
+            self.head = new_node
+
+            if self.tail is None:
+                self.tail = new_node
+
+            # Incremento el tamaño de la lista en 1
+            self.size += 1
+            return
+
+        # Creando variables de control para las inserciones
+        current_node = self.head
+        prev = None
+        position = 1
+
+        # Transversal (recorrido) de la lista hasta la posicion deseada
+        while current_node is not None and position < index:
+            prev = current_node
+            current_node = current_node.next
+            position += 1
+
+        # Insertar el nodo en la posicion deseada
+        new_node.next = current_node
+        prev.next = new_node
+
+        # Si se inserta al final, actualizar tail
+        if current_node is None:
+            self.tail = new_node
+
+        # Incremento el tamaño de la lista en 1
+        self.size += 1
+
+    # Imprimir lista
+    def print_list(self):
+        current = self.head
+
+        while current:
+            print(current.data, end=" -> ")
+            current = current.next
+
+        print("None")
 
 
-#creando una funcion principal
+# Creo función principal
 def main():
-  #codigo de prueba 
 
-  # Testear nuestra clase nodo 
-  node_01 = Node("eggs")
-  node_02 = Node("ham")
-  node_03 = Node("bacon")
+    # Creando una instancia de una lista enlazada
+    my_list = SinglyLinkedList()
 
-  #print("🔗NODES SIN ENLAZAR🔗")
-  #print (f"Node 01: D:{node_01.data} - N:{node_01.next}")
-  #print (f"Node 02: D:{node_02.data} - N:{node_02.next}")
-  #print (f"Node 03: D:{node_03.data} - N:{node_03.next}")
+    # Agregar elementos de la lista
+    my_list.append("Strong bread flour")
+    my_list.append("Fresh baker´s yeast")
+    my_list.append("Sugar")
+    my_list.append("Eggs")
 
-  # Enlazando los nodos 
-  node_01.next = node_02
-  node_02.next = node_03
+    # Imprimir la lista
+    my_list.print_list()
 
-  #print("🔗NODE ENLAZADOSS🔗")
-  #print (f"Node 01: D:{node_01.data} - N:{node_01.next}")
-  #print (f"Node 02: D:{node_02.data} - N:{node_02.next}")
-  #print (f"Node 03: D:{node_03.data} - N:{node_03.next}")
+    print("\n---Insertando dato intermedio---\n")
 
-  #list traversaol(recorrido de la lista)
-  for node_value in node_01.inter():
-    print(node_value)
+    my_list.append_at_location("Salt", 2)
+    my_list.print_list()
+
+    # Buscar un dato
+    print("\n---Buscando dato---")
+    print(my_list.search("Sugar"))
+
+    # Mostrar tamaño
+    print("\nTamaño:", my_list.size)
 
 
-#invicando a main 
+# Evalúo el valor de __name__
 if __name__ == "__main__":
- main()
+    main()
